@@ -1,0 +1,24 @@
+{
+    "name": "night-shift-escape",
+    "version": "1.0.0",
+    "description": "Co-op Horror Escape Web Game",
+    "scripts": {
+        "dev:server": "nodemon server/index.js",
+        "dev:client": "vite client",
+        "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+        "build": "vite build client",
+        "start": "node server/index.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "socket.io": "^4.6.1",
+        "cors": "^2.8.5",
+        "dotenv": "^16.0.3",
+        "uuid": "^9.0.0"
+    },
+    "devDependencies": {
+        "nodemon": "^2.0.22",
+        "concurrently": "^8.0.1",
+        "vite": "^4.3.9"
+    }
+}

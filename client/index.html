@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night Shift: Escape</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <h1>🌙 NIGHT SHIFT</h1>
+                <h2>ESCAPE</h2>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <p class="loading-text">Loading assets...</p>
+            </div>
+        </div>
+
+        <!-- Menu Screen -->
+        <div id="menu-screen" class="screen">
+            <div class="menu-container">
+                <h1 class="game-title">🌙 NIGHT SHIFT</h1>
+                <h2 class="game-subtitle">ESCAPE</h2>
+
+                <div class="menu-options">
+                    <div class="input-group">
+                        <label for="player-name">Your Name:</label>
+                        <input type="text" id="player-name" maxlength="12" placeholder="Enter name..." />
+                    </div>
+
+                    <div class="menu-buttons">
+                        <button id="btn-create" class="btn btn-primary">🎮 Create Room</button>
+                        <button id="btn-join-toggle" class="btn btn-secondary">🔗 Join Room</button>
+                    </div>
+
+                    <div id="join-panel" class="hidden">
+                        <div class="input-group">
+                            <label for="room-code">Room Code:</label>
+                            <input type="text" id="room-code" maxlength="6" placeholder="ABC123" />
+                        </div>
+                        <button id="btn-join" class="btn btn-primary">Join</button>
+                    </div>
+                </div>
+
+                <div class="game-info">
+                    <p>👥 2-4 Players | ⏱️ 15 Minutes | 👻 Survive Together</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lobby Screen -->
+        <div id="lobby-screen" class="screen">
+            <div class="lobby-container">
+                <h2>🏢 Waiting Room</h2>
+                <div class="room-code-display">
+                    <p>Room Code:</p>
+                    <h1 id="lobby-room-code">------</h1>
+                    <p class="share-text">Share this code with friends!</p>
+                </div>
+
+                <div class="players-list">
+                    <h3>Players (<span id="player-count">0</span>/4)</h3>
+                    <ul id="lobby-players"></ul>
+                </div>
+
+                <div class="lobby-footer">
+                    <div id="host-controls" class="hidden">
+                        <button id="btn-start" class="btn btn-primary btn-large">
+                            ▶️ Start Game
+                        </button>
+                    </div>
+                    <div id="waiting-text">
+                        <p>Waiting for host to start...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen (Phaser canvas goes here) -->
+        <div id="game-screen" class="screen">
+            <div id="game-canvas"></div>
+
+            <!-- HUD Overlay -->
+            <div id="game-hud">
+                <div class="hud-top">
+                    <div class="hud-timer">
+                        ⏱️ <span id="timer-display">15:00</span>
+                    </div>
+                    <div class="hud-room">
+                        Room: <span id="hud-room-code">------</span>
+                    </div>
+                </div>
+
+                <div class="hud-bottom">
+                    <div class="hud-stats">
+                        <div class="stat-bar">
+                            <span>🔋</span>
+                            <div class="bar">
+                                <div id="flashlight-bar" class="bar-fill"></div>
+                            </div>
+                        </div>
+                        <div class="stat-bar">
+                            <span>💨</span>
+                            <div class="bar">
+                                <div id="stamina-bar" class="bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hud-inventory" id="inventory">
+                        <!-- Inventory slots will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interaction prompt -->
+            <div id="interaction-prompt" class="hidden">
+                <p>Press <kbd>E</kbd> to interact</p>
+            </div>
+        </div>
+
+        <!-- Puzzle Modal -->
+        <div id="puzzle-modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div id="puzzle-content"></div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-container">
+                <h1 id="gameover-title">GAME OVER</h1>
+                <p id="gameover-message"></p>
+                <div class="gameover-stats">
+                    <p>Time Survived: <span id="time-survived">0:00</span></p>
+                </div>
+                <button id="btn-back-menu" class="btn btn-primary">
+                    Back to Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+
+    <!-- Game Scripts -->
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
