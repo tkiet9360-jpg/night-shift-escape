@@ -25,6 +25,19 @@ app.get('/health', (req, res) => {
 
 // In production, serve the Vite build from this same origin as Socket.IO.
 const clientBuildPath = path.join(__dirname, '..', 'dist');
+const clientIndexPath = path.join(clientBuildPath, 'index.html');
+
+// Handle the homepage explicitly before static middleware. This avoids
+// directory/index redirects and guarantees the game entry point is served.
+app.get(['/', '/index.html'], (req, res, next) => {
+    res.sendFile(clientIndexPath, (error) => {
+        if (error) {
+            console.error('[client] Failed to serve built index.html:', error.message);
+            next(error);
+        }
+    });
+});
+
 app.use(express.static(clientBuildPath));
 app.get('*', (req, res, next) => {
     if (req.path.startsWith('/socket.io/')) return next();
