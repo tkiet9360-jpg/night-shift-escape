@@ -1,7 +1,7 @@
 import { socket } from '../scripts/socketHandler.js';
 import { PlayerController } from '../scripts/playerController.js';
 import { PuzzleUI } from '../scripts/puzzleUI.js';
-import { audio } from '../scripts/AudioManager.js';
+import { audio } from '../scripts/audiomanager.js';
 
 const ROLE_META = {
     TECHNICIAN: { icon: '🔧', name: 'Technician', desc: 'Passive: hint fuse berikutnya di puzzle' },
